@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="王柏陽的個人學習歷程與益智遊戲網站 - 展示資訊工程系學習成果與前端網頁技術">
+    <title>王柏陽 | 個人學習歷程與益智遊戲區</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <!-- Custom Style Sheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Background Grid Effect -->
+    <div class="grid-overlay"></div>
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+    
+    <!-- Particles Container -->
+    <div id="particles-container"></div>
+
+    <!-- Navigation Header -->
+    <header class="header">
+        <div class="header-container">
+            <a href="#" class="logo">
+                <span class="logo-accent">&lt;</span>BO-YANG<span class="logo-accent"> /&gt;</span>
+            </a>
+            
+            <button class="nav-toggle" id="navToggle" aria-label="切換選單">
+                <span class="hamburger"></span>
+            </button>
+
+            <nav class="nav-menu" id="navMenu">
+                <ul>
+                    <li><a href="#about" class="nav-link active">個人簡介</a></li>
+                    <li><a href="#project" class="nav-link">期末專題</a></li>
+                    <li><a href="#arcade" class="nav-link">益智遊戲區</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="main-content">
+
+        <!-- 1. About Me Section -->
+        <section id="about" class="section about-section">
+            <div class="container">
+                <div class="about-grid">
+                    <div class="about-visual">
+                        <div class="profile-card">
+                            <div class="profile-avatar">
+                                <!-- SVG Tech Avatar -->
+                                <svg viewBox="0 0 100 100" class="avatar-svg">
+                                    <defs>
+                                        <linearGradient id="avatarGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                            <stop offset="0%" stop-color="#00f0ff" />
+                                            <stop offset="100%" stop-color="#39ff14" />
+                                        </linearGradient>
+                                        <radialGradient id="glowGrad" cx="50%" cy="50%" r="50%">
+                                            <stop offset="0%" stop-color="#00f0ff" stop-opacity="0.3" />
+                                            <stop offset="100%" stop-color="#00f0ff" stop-opacity="0" />
+                                        </radialGradient>
+                                    </defs>
+                                    <circle cx="50" cy="50" r="48" fill="none" stroke="url(#avatarGrad)" stroke-width="2" />
+                                    <circle cx="50" cy="50" r="44" fill="url(#glowGrad)" />
+                                    <!-- Cool Abstract Cyber Shape -->
+                                    <path d="M50,22 C35,22 30,35 30,48 C30,62 38,70 50,70 C62,70 70,62 70,48 C70,35 65,22 50,22 Z" fill="none" stroke="url(#avatarGrad)" stroke-width="2" stroke-dasharray="2 2" />
+                                    <polygon points="50,32 58,48 42,48" fill="url(#avatarGrad)" opacity="0.8" />
+                                    <circle cx="50" cy="60" r="5" fill="#39ff14" />
+                                    <!-- Rotating tech elements -->
+                                    <circle cx="50" cy="50" r="38" fill="none" stroke="#00f0ff" stroke-width="1" stroke-dasharray="10 15" class="rot-element" />
+                                </svg>
+                            </div>
+                            <div class="profile-status">
+                                <span class="status-dot"></span> SYSTEM ONLINE
+                            </div>
+                        </div>
+                    </div>
+                    <div class="about-info">
+                        <div class="badge">ABOUT ME</div>
+                        <h1 class="section-title">王柏陽 <span class="text-gradient">Bo-Yang</span></h1>
+                        <p class="subtitle" id="typewriter-subtitle">資訊工程學系 / <span id="typewriter-text"></span><span class="typing-cursor"></span></p>
+                        
+                        <p class="description">
+                            你好！我是王柏陽，目前就讀於資訊工程系。熱衷於探索網頁前端開發與人工智慧（AI）的整合應用。我喜歡透過程式碼將創意轉化為直覺、流暢且具現代美學的數位體驗。
+                        </p>
+                        
+                        <div class="info-details">
+                            <div class="info-item">
+                                <span class="info-label">專長領域:</span>
+                                <span class="info-value">網頁前端開發 (HTML/CSS/JS)、AI 工具整合應用</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">核心興趣:</span>
+                                <span class="info-value">互動式網頁設計、演算法視覺化、遊戲開發</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">學習目標:</span>
+                                <span class="info-value">探索 Full-Stack 架構並導入大型語言模型 (LLMe><span class="keyword">const</span> app = () =&gt; {<br>
+                                    &nbsp;&nbsp;console.log(<span class="string">"Hello JS!"</span>);<br>
+                                    &nbsp;&nbsp;initInteractiveWeb();<br>
+                                    };</code>
+                                </div>
+                            </div>
+
+                            <ul class="skills-list">
+                                <li>HTML5 語意化標籤與 SEO</li>
+                                <li>CSS3 Flexbox / Grid / RWD</li>
+                                <li>JavaScript ES6 DOM 控制</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Final Project Section -->
+        <section id="project" class="section project-section">
+            <div class="container">
+                <div class="text-center">
+                    <div class="badge">FINAL PROJECT</div>
+                    <h2 class="section-title">期末專題介紹</h2>
+                    <p class="section-desc">結合本學期所學技術，打造整合學習歷程展示與動態遊戲的全方位平台。</p>
+                </div>
+
+                <div class="project-box">
+                    <div class="project-info-side">
+                        <div class="project-header">
+                            <h3>智慧型個人學習歷程與互動益智遊戲平台</h3>
+                            <p class="project-tagline">互動式前端網頁開發專案</p>
+                        </div>
+                        
+                        <div class="project-body">
+                            <h4>開發動機</h4>
+                            <p>
+                                身為資工系的學生，我們不僅需要掌握底層演算法，更需要具備實作應用程式的能力。本專案將枯燥的「學習歷程」與趣味的「益智遊戲」相結合，透過高互動性的介面與毛玻璃視覺設計，一方面能以清晰的資訊架構展示學習成果，另一方面也利用原生 JavaScript 開發小遊戲，體現動態 DOM 操控與邏輯思維的實踐。
+                            </p>
+
+                            <h4>技術棧 (Tech Stack)</h4>
+                            <div class="tech-tags">
+                                <span class="tech-tag">HTML5</span>
+                                <span class="tech-tag">CSS3 / Flex & Grid</span>
+                                <span class="tech-tag">JavaScript (ES6+)</span>
+                                <span class="tech-tag">SVG Graphic</span>
+                                <span class="tech-tag">Responsive Design</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-visual-side">
+                        <h4>系統架構 (System Architecture)</h4>
+                        
+                        <!-- Premium SVG Architecture Diagram -->
+                        <div class="arch-container">
+                            <div class="arch-node ui-layer">
+                                <div class="node-title">展示層 (UI Layer)</div>
+                                <div class="node-detail">Responsive HTML5 & CSS3</div>
+                            </div>
+                            <div class="arch-arrow">⬇</div>
+                            <div class="arch-node logic-layer">
+                                <div class="node-title">邏輯控制層 (Controller Layer)</div>
+                                <div class="node-detail">Vanilla JavaScript & Event Bus</div>
+                            </div>
+                            <div class="arch-arrow-split">
+                                <div class="branch-left">↙</div>
+                                <div class="branch-right">↘</div>
+                            </div>
+                            <div class="arch-dual-row">
+                                <div class="arch-node sub-node">
+                                    <div class="node-title">遊戲引擎 (Game Logic)</div>
+                                    <div class="node-detail">State & Canvas API</div>
+                                </div>
+                                <div class="arch-node sub-node">
+                                    <div class="node-title">資料儲存 (Storage)</div>
+                                    <div class="node-detail">HTML5 LocalStorage</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Arcade Section -->
+        <section id="arcade" class="section arcade-section">
+            <div class="container">
+                <div class="text-center">
+                    <div class="badge">ARCADE</div>
+                    <h2 class="section-title">益智遊戲區</h2>
+                    <p class="section-desc">在學習之餘放鬆大腦！點擊下方遊戲卡片，將以新分頁開啟獨立的賽博街機遊戲。</p>
+                </div>
+
+                <!-- Game Cards Container -->
+                <div class="games-grid">
+                    <!-- Game Card 1: Tic Tac Toe -->
+                    <div class="game-card ttt-theme">
+                        <div class="game-card-glow"></div>
+                        <div class="game-card-content">
+                            <div class="game-card-icon">❌</div>
+                            <h3 class="game-card-title">井字棋對決</h3>
+                            <p class="game-card-desc">經典人機大戰！考驗你的防守與進攻策略，搶先連線者勝。</p>
+                            <div class="game-card-tags">
+                                <span class="game-card-tag">人機對決</span>
+                                <span class="game-card-tag">極簡邏輯</span>
+                                <span class="game-card-tag">戰績保存</span>
+                            </div>
+                            <a href="tic-tac-toe.html" target="_blank" class="btn btn-primary btn-game-play">開始對決</a>
+                        </div>
+                    </div>
+
+                    <!-- Game Card 2: Memory Card -->
+                    <div class="game-card memory-theme">
+                        <div class="game-card-glow"></div>
+                        <div class="game-card-content">
+                            <div class="game-card-icon">🧠</div>
+                            <h3 class="game-card-title">記憶翻牌晶片</h3>
+                            <p class="game-card-desc">解鎖記憶迴路！翻開並配對所有科技符號，挑戰最低配對次數。</p>
+                            <div class="game-card-tags">
+                                <span class="game-card-tag">記憶力</span>
+                                <span class="game-card-tag">3D 翻牌</span>
+                                <span class="game-card-tag">最佳紀錄</span>
+                            </div>
+                            <a href="memory-card.html" target="_blank" class="btn btn-primary btn-game-play">開始挑戰</a>
+                        </div>
+                    </div>
+
+                    <!-- Game Card 3: Snake -->
+                    <div class="game-card snake-theme">
+                        <div class="game-card-glow"></div>
+                        <div class="game-card-content">
+                            <div class="game-card-icon">🐍</div>
+                            <h3 class="game-card-title">光速能量蛇</h3>
+                            <p class="game-card-desc">吞噬能量核心！使用方向鍵控制蛇身不斷成長，挑戰分數極限。</p>
+                            <div class="game-card-tags">
+                                <span class="game-card-tag">經典復古</span>
+                                <span class="game-card-tag">流暢操縱</span>
+                                <span class="game-card-tag">高分儲存</span>
+                            </div>
+                            <a href="snake.html" target="_blank" class="btn btn-primary btn-game-play">開始遊玩</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 王柏陽. All Rights Reserved. 資訊工程學系專案成果展示.</p>
+            <p class="footer-sub">Designed with 💖 using HTML, CSS, & Vanilla JS</p>
+        </div>
+    </footer>
+
+    <!-- Game Cabinet Modal Overlay -->
+    <div id="game-modal" class="game-modal-overlay">
+        <div class="arcade-cabinet" id="arcade-cabinet">
+            <!-- Cabinet Header -->
+            <div class="cabinet-header">
+                <div class="cabinet-title-group">
+                    <h3 id="cabinet-title">遊戲載入中</h3>
+                    <span class="cabinet-theme-badge" id="cabinet-badge">SYSTEM INITIALIZING</span>
+                </div>
+                <div class="cabinet-actions">
+                    <!-- Open in new tab action button -->
+                    <a href="#" target="_blank" id="cabinet-external-btn" class="btn-cabinet-action" title="在新視窗開啟">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                            <polyline points="15 3 21 3 21 9"></polyline>
+                            <line x1="10" y1="14" x2="21" y2="3"></line>
+                        </svg>
+                    </a>
+                    <!-- Close button -->
+                    <button id="cabinet-close-btn" class="btn-cabinet-action btn-cabinet-close" title="關閉視窗">✕</button>
+                </div>
+            </div>
+            <!-- Cabinet Screen Display -->
+            <div class="cabinet-display">
+                <!-- Retro CRT filter overlay -->
+                <div class="crt-effect"></div>
+                <div class="scanlines"></div>
+                
+                <!-- Loading Screen -->
+                <div class="cabinet-loader" id="cabinet-loader">
+                    <div class="loader-logo">ARCADE SYSTEM</div>
+                    <div class="loader-bar-container">
+                        <div class="loader-bar" id="loader-bar"></div>
+                    </div>
+                    <span class="loader-text" id="loader-text">CONNECTING TO CORES...</span>
+                </div>
+                
+                <!-- Game Iframe -->
+                <iframe src="" class="cabinet-iframe" id="cabinet-iframe" title="Cyber Arcade Game"></iframe>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom JavaScript -->
+    <script src="app.js"></script>
+</body>
+</html>

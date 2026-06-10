@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>井字對決 | Cyber Tic-Tac-Toe</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Outfit:wght@300;400;600;800&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Dedicated Cyberpunk Tic Tac Toe Styles */
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 2rem 1rem;
+            background-color: #06070d;
+        }
+
+        .game-container {
+            width: 100%;
+            max-width: 500px;
+            background: rgba(16, 22, 38, 0.6);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(0, 240, 255, 0.15);
+            border-radius: 24px;
+            padding: 2.5rem 2rem;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4), 0 0 40px rgba(0, 240, 255, 0.05);
+            text-align: center;
+            position: relative;
+            animation: containerAppear 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes containerAppear {
+            from { opacity: 0; transform: translateY(30px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* Back to Home Button */
+        .back-btn {
+            position: absolute;
+            top: -60px;
+            left: 0;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--color-primary);
+            font-size: 0.95rem;
+            font-weight: 600;
+            background: rgba(0, 240, 255, 0.05);
+            border: 1px solid rgba(0, 240, 255, 0.2);
+            padding: 0.6rem 1.2rem;
+            border-radius: 50px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            background: var(--color-primary);
+            color: #000;
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.4);
+            transform: translateX(-5px);
+        }
+
+        .game-header {
+            margin-bottom: 2rem;
+        }
+
+        .game-subtitle {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.85rem;
+            letter-spacing: 0.2em;
+            color: var(--color-primary);
+            text-shadow: 0 0 10px rgba(0, 240, 255, 0.3);
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+
+        .game-title-cyber {
+            font-family: 'Outfit', 'Noto Sans TC', sans-serif;
+            font-size: 2.25rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #00f0ff 0%, #39ff14 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Scoreboard */
+        .scoreboard {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            background: rgba(10, 11, 16, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .score-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .score-label {
+            font-size: 0.75rem;
+            color: var(--color-text-muted);
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .score-val {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .score-player { color: var(--color-primary); text-shadow: 0 0 10px rgba(0, 240, 255, 0.2); }
+        .score-draw { color: #fff; }
+        .score-cpu { color: var(--color-secondary); text-shadow: 0 0 10px rgba(57, 255, 20, 0.2); }
+
+        /* Status Banner */
+        .status-banner {
+            font-size: 1.1rem;
+            font-weight: 700;
+            padding: 0.85rem;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            color: #fff;
+            margin-bottom: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .status-banner.win-player {
+            border-color: var(--color-primary);
+            background: rgba(0, 240, 255, 0.05);
+            color: var(--color-primary);
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.1);
+        }
+
+        .status-banner.win-cpu {
+            border-color: var(--color-secondary);
+            background: rgba(57, 255, 20, 0.05);
+            color: var(--color-secondary);
+            box-shadow: 0 0 15px rgba(57, 255, 20, 0.1);
+        }
+
+        /* TTT Board styles override */
+        .ttt-board-container {
+            margin-bottom: 2rem;
+        }
+
+        .ttt-board {
+            width: 100%;
+            aspect-ratio: 1;
+            max-width: 320px;
+            max-height: 320px;
+            margin: 0 auto;
+            gap: 12px;
+        }
+
+        .ttt-cell {
+            background: rgba(10, 11, 16, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            font-size: 3rem;
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ttt-cell::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(0, 240, 255, 0.1) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.2s ease;
+        }
+
+        .ttt-cell:hover::before {
+            opacity: 1;
+        }
+
+        .ttt-cell:hover {
+            background: rgba(16, 22, 38, 0.9);
+            border-color: var(--color-primary);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 240, 255, 0.15);
+        }
+
+        .ttt-cell.x {
+            color: var(--color-primary);
+            text-shadow: 0 0 20px rgba(0, 240, 255, 0.6);
+            animation: symbolPop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .ttt-cell.o {
+            color: var(--color-secondary);
+            text-shadow: 0 0 20px rgba(57, 255, 20, 0.6);
+            animation: symbolPop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes symbolPop {
+            0% { transform: scale(0.5); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        /* Action Buttons */
+        .game-actions {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .btn-cyber {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            padding: 0.85rem 1.75rem;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-cyber-primary {
+            background: linear-gradient(135deg, var(--color-primary) 0%, #00bcff 100%);
+            color: #000;
+            box-shadow: 0 4px 15px rgba(0, 240, 255, 0.25);
+        }
+
+        .btn-cyber-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 22px rgba(0, 240, 255, 0.4), 0 0 15px rgba(0, 240, 255, 0.3);
+        }
+
+        .btn-cyber-secondary {
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.02);
+            color: var(--color-text-muted);
+        }
+
+        .btn-cyber-secondary:hover {
+            border-color: rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.05);
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+        /* Custom glow background for this page */
+        .orb-ttt {
+            background: radial-gradient(circle, rgba(0, 240, 255, 0.08) 0%, transparent 60%);
+            top: 50%;
+            left: 50%;
+            width: 600px;
+            height: 600px;
+            margin-top: -300px;
+            margin-left: -300px;
+            filter: blur(80px);
+        }
+
+        /* Iframe Compatibility Styles */
+        body.in-iframe {
+            background-color: transparent !important;
+            padding: 0 !important;
+            min-height: auto !important;
+            overflow: hidden;
+        }
+        body.in-iframe .back-btn,
+        body.in-iframe .grid-overlay,
+        body.in-iframe .orb-ttt {
+            display: none !important;
+        }
+        body.in-iframe .game-container {
+            box-shadow: none !important;
+            border: none !important;
+            background: transparent !important;
+            padding: 0.5rem 0 !important;
+            max-width: 100% !important;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="grid-overlay"></div>
+    <div class="glow-orb orb-ttt"></div>
+
+    <div class="game-container">
+        <!-- Floating Back Button -->
+        <a href="index.html" class="back-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="19" y1="12" x2="5" y2="12"></line>
+                <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+            返回首頁
+        </a>
+
+        <!-- Header -->
+        <div class="game-header">
+            <div class="game-subtitle">Tic Tac Toe Arena</div>
+            <h1 class="game-title-cyber">井字戰場</h1>
+        </div>
+
+        <!-- Scoreboard -->
+        <div class="scoreboard">
+            <div class="score-box">
+                <span class="score-label">玩家 (X)</span>
+                <span class="score-val score-player" id="player-score">0</span>
+            </div>
+            <div class="score-box">
+                <span class="score-label">平手</span>
+                <span class="score-val score-draw" id="draw-score">0</span>
+            </div>
+            <div class="score-box">
+                <span class="score-label">電腦 (O)</span>
+                <span class="score-val score-cpu" id="cpu-score">0</span>
+            </div>
+        </div>
+
+        <!-- Status display banner -->
+        <div class="status-banner" id="game-status">輪到你了 (X)</div>
+
+        <!-- Board Game -->
+        <div class="ttt-board-container">
+            <div class="ttt-board" id="ttt-board">
+                <div class="ttt-cell" data-index="0"></div>
+                <div class="ttt-cell" data-index="1"></div>
+                <div class="ttt-cell" data-index="2"></div>
+                <div class="ttt-cell" data-index="3"></div>
+                <div class="ttt-cell" data-index="4"></div>
+                <div class="ttt-cell" data-index="5"></div>
+                <div class="ttt-cell" data-index="6"></div>
+                <div class="ttt-cell" data-index="7"></div>
+                <div class="ttt-cell" data-index="8"></div>
+            </div>
+        </div>
+
+        <!-- Actions Buttons -->
+        <div class="game-actions">
+            <button class="btn btn-cyber btn-cyber-primary" id="ttt-reset">重新對決</button>
+            <button class="btn btn-cyber btn-cyber-secondary" id="clear-score">清除戰績</button>
+        </div>
+    </div>
+
+    <script>
+        if (window.self !== window.top) {
+            document.body.classList.add('in-iframe');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const tttBoard = document.getElementById('ttt-board');
+            const tttCells = document.querySelectorAll('.ttt-cell');
+            const tttStatus = document.getElementById('game-status');
+            const tttResetBtn = document.getElementById('ttt-reset');
+            const clearScoreBtn = document.getElementById('clear-score');
+
+            // Scores DOM
+            const playerScoreEl = document.getElementById('player-score');
+            const drawScoreEl = document.getElementById('draw-score');
+            const cpuScoreEl = document.getElementById('cpu-score');
+
+            // State variables
+            let tttActive = true;
+            let tttCurrentPlayer = 'X';
+            let tttGameState = ["", "", "", "", "", "", "", "", ""];
+
+            // LocalStorage Keys
+            const STORAGE_PREFIX = 'boyang_ttt_';
+            let scores = {
+                player: parseInt(localStorage.getItem(STORAGE_PREFIX + 'player') || 0),
+                draw: parseInt(localStorage.getItem(STORAGE_PREFIX + 'draw') || 0),
+                cpu: parseInt(localStorage.getItem(STORAGE_PREFIX + 'cpu') || 0)
+            };
+
+            // Initialize Scores UI
+            function updateScoresUI() {
+                playerScoreEl.textContent = scores.player;
+                drawScoreEl.textContent = scores.draw;
+                cpuScoreEl.textContent = scores.cpu;
+            }
+            updateScoresUI();
+
+            const tttWinningConditions = [
+                [0, 1, 2], [3, 4, 5], [6, 7, 8], // rows
+                [0, 3, 6], [1, 4, 7], [2, 5, 8], // columns
+                [0, 4, 8], [2, 4, 6]             // diagonals
+            ];
+
+            function handleTttCellClick(e) {
+                const clickedCell = e.target;
+                const clickedCellIndex = parseInt(clickedCell.getAttribute('data-index'));
+
+                if (tttGameState[clickedCellIndex] !== "" || !tttActive || tttCurrentPlayer !== 'X') {
+                    return;
+                }
+
+                makeTttMove(clickedCellIndex, 'X');
+                
+                if (checkTttWin('X')) {
+                    handleGameEnd('player');
+                    return;
+                }
+
+                if (checkTttDraw()) {
+                    handleGameEnd('draw');
+                    return;
+                }
+
+                // AI Turn
+                tttCurrentPlayer = 'O';
+                tttStatus.textContent = "電腦思考中...";
+                tttStatus.className = "status-banner";
+                setTimeout(computerTttMove, 500);
+            }
+
+            function makeTttMove(index, player) {
+                tttGameState[index] = player;
+                const cell = tttCells[index];
+                cell.textContent = player;
+                cell.classList.add(player.toLowerCase());
+            }
+
+            function computerTttMove() {
+                if (!tttActive) return;
+
+                // AI Logic (Offense/Defense/Center/Random)
+                let move = findBestTttMove('O'); // Win
+                if (move === -1) {
+                    move = findBestTttMove('X'); // Defend
+                }
+                if (move === -1) {
+                    if (tttGameState[4] === "") {
+                        move = 4; // Center
+                    }
+                }
+                if (move === -1) {
+                    // Corners
+                    const corners = [0, 2, 6, 8];
+                    const availableCorners = corners.filter(idx => tttGameState[idx] === "");
+                    if (availableCorners.length > 0) {
+                        move = availableCorners[Math.floor(Math.random() * availableCorners.length)];
+                    }
+                }
+                if (move === -1) {
+                    // Random Empty
+                    const availableCells = [];
+                    tttGameState.forEach((val, idx) => {
+                        if (val === "") availableCells.push(idx);
+                    });
+                    if (availableCells.length > 0) {
+                        const randomIdx = Math.floor(Math.random() * availableCells.length);
+                        move = availableCells[randomIdx];
+                    }
+                }
+
+                if (move !== -1) {
+                    makeTttMove(move, 'O');
+                }
+
+                if (checkTttWin('O')) {
+                    handleGameEnd('cpu');
+                    return;
+                }
+
+                if (checkTttDraw()) {
+                    handleGameEnd('draw');
+                    return;
+                }
+
+                tttCurrentPlayer = 'X';
+                tttStatus.textContent = "輪到你了 (X)";
+                tttStatus.className = "status-banner";
+            }
+
+            function findBestTttMove(player) {
+                for (let condition of tttWinningConditions) {
+                    const cells = condition.map(idx => tttGameState[idx]);
+                    const count = cells.filter(val => val === player).length;
+                    const emptyCount = cells.filter(val => val === "").length;
+                    
+                    if (count === 2 && emptyCount === 1) {
+                        return condition[cells.indexOf("")];
+                    }
+                }
+                return -1;
+            }
+
+            function checkTttWin(player) {
+                return tttWinningConditions.some(condition => {
+                    return condition.every(index => tttGameState[index] === player);
+                });
+            }
+
+            function checkTttDraw() {
+                return !tttGameState.includes("");
+            }
+
+            function handleGameEnd(result) {
+                tttActive = false;
+                if (result === 'player') {
+                    scores.player++;
+                    localStorage.setItem(STORAGE_PREFIX + 'player', scores.player);
+                    tttStatus.textContent = "你贏了！太強了 👑";
+                    tttStatus.className = "status-banner win-player";
+                } else if (result === 'cpu') {
+                    scores.cpu++;
+                    localStorage.setItem(STORAGE_PREFIX + 'cpu', scores.cpu);
+                    tttStatus.textContent = "電腦獲勝！再試一次 🤖";
+                    tttStatus.className = "status-banner win-cpu";
+                } else {
+                    scores.draw++;
+                    localStorage.setItem(STORAGE_PREFIX + 'draw', scores.draw);
+                    tttStatus.textContent = "雙方平手！精彩對決 🤝";
+                    tttStatus.className = "status-banner";
+                }
+                updateScoresUI();
+            }
+
+            function resetTttGame() {
+                tttActive = true;
+                tttCurrentPlayer = 'X';
+                tttGameState = ["", "", "", "", "", "", "", "", ""];
+                tttStatus.textContent = "輪到你了 (X)";
+                tttStatus.className = "status-banner";
+                tttCells.forEach(cell => {
+                    cell.textContent = "";
+                    cell.className = "ttt-cell";
+                });
+            }
+
+            function clearScores() {
+                scores = { player: 0, draw: 0, cpu: 0 };
+                localStorage.setItem(STORAGE_PREFIX + 'player', 0);
+                localStorage.setItem(STORAGE_PREFIX + 'draw', 0);
+                localStorage.setItem(STORAGE_PREFIX + 'cpu', 0);
+                updateScoresUI();
+                resetTttGame();
+            }
+
+            tttCells.forEach(cell => cell.addEventListener('click', handleTttCellClick));
+            tttResetBtn.addEventListener('click', resetTttGame);
+            clearScoreBtn.addEventListener('click', clearScores);
+        });
+    </script>
+</body>
+</html>

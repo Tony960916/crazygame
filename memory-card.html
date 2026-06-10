@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>記憶晶片 | Cyber Memory Card</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Outfit:wght@300;400;600;800&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Dedicated Cyberpunk Memory Card Styles */
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 2rem 1rem;
+            background-color: #050409;
+        }
+
+        .game-container {
+            width: 100%;
+            max-width: 580px;
+            background: rgba(18, 14, 30, 0.6);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(186, 85, 211, 0.2);
+            border-radius: 24px;
+            padding: 2.5rem 2rem;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 0 0 40px rgba(186, 85, 211, 0.05);
+            text-align: center;
+            position: relative;
+            animation: containerAppear 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes containerAppear {
+            from { opacity: 0; transform: translateY(30px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* Back to Home Button */
+        .back-btn {
+            position: absolute;
+            top: -60px;
+            left: 0;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #d896ff;
+            font-size: 0.95rem;
+            font-weight: 600;
+            background: rgba(186, 85, 211, 0.05);
+            border: 1px solid rgba(186, 85, 211, 0.25);
+            padding: 0.6rem 1.2rem;
+            border-radius: 50px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            background: #ba55d3;
+            color: #000;
+            box-shadow: 0 0 15px rgba(186, 85, 211, 0.4);
+            transform: translateX(-5px);
+        }
+
+        .game-header {
+            margin-bottom: 1.5rem;
+        }
+
+        .game-subtitle {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.85rem;
+            letter-spacing: 0.2em;
+            color: #ba55d3;
+            text-shadow: 0 0 10px rgba(186, 85, 211, 0.3);
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+
+        .game-title-cyber {
+            font-family: 'Outfit', 'Noto Sans TC', sans-serif;
+            font-size: 2.25rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #ba55d3 0%, #ff007f 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Status & Score Panel */
+        .stats-panel {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(10, 8, 16, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            border-radius: 16px;
+            padding: 0.85rem 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            color: var(--color-text-muted);
+            font-weight: 600;
+            margin-bottom: 0.15rem;
+        }
+
+        .stat-value {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .stat-value.highlight {
+            color: #ff007f;
+            text-shadow: 0 0 10px rgba(255, 0, 127, 0.3);
+        }
+
+        .status-banner {
+            font-size: 1.05rem;
+            font-weight: 700;
+            padding: 0.85rem;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            color: #d896ff;
+            margin-bottom: 1.5rem;
+            text-shadow: 0 0 10px rgba(216, 150, 255, 0.2);
+            min-height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Memory Grid Styles */
+        .memory-grid-container {
+            margin-bottom: 2rem;
+        }
+
+        .memory-grid {
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+            width: 100%;
+            max-width: 520px;
+            margin: 0 auto;
+        }
+
+        .memory-card {
+            height: 120px;
+            perspective: 1000px;
+        }
+
+        .card-inner {
+            border-radius: 16px;
+            transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.2);
+        }
+
+        .card-back {
+            background: linear-gradient(135deg, #1b122c 0%, #0d0917 100%);
+            border: 1px solid rgba(186, 85, 211, 0.2);
+            color: #ba55d3;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+            border-radius: 16px;
+        }
+
+        .card-back:hover {
+            border-color: #ba55d3;
+            box-shadow: 0 0 15px rgba(186, 85, 211, 0.3);
+            transform: scale(1.03);
+        }
+
+        .card-front {
+            background: rgba(186, 85, 211, 0.05);
+            border: 2px solid #ba55d3;
+            color: #fff;
+            border-radius: 16px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.85rem;
+            line-height: 1.3;
+            padding: 0.5rem;
+            text-align: center;
+            box-shadow: 0 6px 15px rgba(186, 85, 211, 0.1);
+        }
+
+        /* Custom icons style */
+        .card-icon {
+            font-size: 1.5rem;
+            margin-bottom: 0.25rem;
+            display: block;
+        }
+
+        .memory-card.matched .card-front {
+            border-color: #39ff14;
+            color: #39ff14;
+            background: rgba(57, 255, 20, 0.05);
+            text-shadow: 0 0 10px rgba(57,255,20,0.3);
+            box-shadow: 0 0 15px rgba(57, 255, 20, 0.1);
+        }
+
+        /* Action Buttons */
+        .game-actions {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .btn-cyber {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            padding: 0.85rem 1.75rem;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-cyber-primary {
+            background: linear-gradient(135deg, #ba55d3 0%, #ff007f 100%);
+            color: #fff;
+            box-shadow: 0 4px 15px rgba(186, 85, 211, 0.3);
+        }
+
+        .btn-cyber-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 22px rgba(186, 85, 211, 0.4), 0 0 15px rgba(186, 85, 211, 0.3);
+        }
+
+        .btn-cyber-secondary {
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.02);
+            color: var(--color-text-muted);
+        }
+
+        .btn-cyber-secondary:hover {
+            border-color: rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.05);
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+        /* Glowing background orb */
+        .orb-memory {
+            background: radial-gradient(circle, rgba(186, 85, 211, 0.08) 0%, transparent 60%);
+            top: 50%;
+            left: 50%;
+            width: 650px;
+            height: 650px;
+            margin-top: -325px;
+            margin-left: -325px;
+            filter: blur(80px);
+        }
+
+        /* Responsive scaling */
+        @media (max-width: 480px) {
+            .memory-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 10px;
+            }
+            .memory-card {
+                height: 100px;
+            }
+            .card-front {
+                font-size: 0.75rem;
+            }
+            .card-icon {
+                font-size: 1.25rem;
+            }
+        }
+
+        /* Iframe Compatibility Styles */
+        body.in-iframe {
+            background-color: transparent !important;
+            padding: 0 !important;
+            min-height: auto !important;
+            overflow: hidden;
+        }
+        body.in-iframe .back-btn,
+        body.in-iframe .grid-overlay,
+        body.in-iframe .orb-memory {
+            display: none !important;
+        }
+        body.in-iframe .game-container {
+            box-shadow: none !important;
+            border: none !important;
+            background: transparent !important;
+            padding: 0.5rem 0 !important;
+            max-width: 100% !important;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="grid-overlay"></div>
+    <div class="glow-orb orb-memory"></div>
+
+    <div class="game-container">
+        <!-- Floating Back Button -->
+        <a href="index.html" class="back-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="19" y1="12" x2="5" y2="12"></line>
+                <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+            返回首頁
+        </a>
+
+        <!-- Header -->
+        <div class="game-header">
+            <div class="game-subtitle">Memory Chip Test</div>
+            <h1 class="game-title-cyber">記憶翻牌晶片</h1>
+        </div>
+
+        <!-- Stats Panel -->
+        <div class="stats-panel">
+            <div class="stat-item">
+                <span class="stat-label">配對次數 (Flips)</span>
+                <span class="stat-value highlight" id="flip-count">0</span>
+            </div>
+            <div class="stat-item" style="text-align: right; align-items: flex-end;">
+                <span class="stat-label">最佳紀錄 (Best)</span>
+                <span class="stat-value" id="best-score">--</span>
+            </div>
+        </div>
+
+        <!-- Status display banner -->
+        <div class="status-banner" id="game-status">點選卡牌進行配對！</div>
+
+        <!-- Game Board -->
+        <div class="memory-grid-container">
+            <div class="memory-grid" id="memory-grid">
+                <!-- Cards dynamically generated -->
+            </div>
+        </div>
+
+        <!-- Actions Buttons -->
+        <div class="game-actions">
+            <button class="btn btn-cyber btn-cyber-primary" id="memory-reset">重置電路</button>
+            <button class="btn btn-cyber btn-cyber-secondary" id="clear-best">重置最佳</button>
+        </div>
+    </div>
+
+    <script>
+        if (window.self !== window.top) {
+            document.body.classList.add('in-iframe');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const memoryGrid = document.getElementById('memory-grid');
+            const memoryStatus = document.getElementById('game-status');
+            const memoryResetBtn = document.getElementById('memory-reset');
+            const clearBestBtn = document.getElementById('clear-best');
+            const flipCountEl = document.getElementById('flip-count');
+            const bestScoreEl = document.getElementById('best-score');
+
+            // Card configuration with Emojis
+            const cardThemes = [
+                { name: 'HTML5', icon: '🌐' },
+                { name: 'CSS3', icon: '🎨' },
+                { name: 'JavaScript', icon: '⚡' },
+                { name: 'Python', icon: '🐍' },
+                { name: 'Binary Tree', icon: '🌲' },
+                { name: 'AI / ML', icon: '🧠' }
+            ];
+
+            let memoryCardsArray = [...cardThemes, ...cardThemes];
+            let flippedCards = [];
+            let matchedPairs = 0;
+            let flipCount = 0;
+            let memoryActive = true;
+
+            const STORAGE_KEY = 'boyang_memory_best';
+            let bestScore = localStorage.getItem(STORAGE_KEY) ? parseInt(localStorage.getItem(STORAGE_KEY)) : null;
+
+            function updateBestScoreUI() {
+                if (bestScore === null) {
+                    bestScoreEl.textContent = '--';
+                } else {
+                    bestScoreEl.textContent = bestScore + ' 次';
+                }
+            }
+            updateBestScoreUI();
+
+            function shuffle(array) {
+                for (let i = array.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    const temp = array[i];
+                    array[i] = array[j];
+                    array[j] = temp;
+                }
+                return array;
+            }
+
+            function createMemoryBoard() {
+                memoryGrid.innerHTML = '';
+                shuffle(memoryCardsArray);
+                memoryCardsArray.forEach((theme, index) => {
+                    const cardEl = document.createElement('div');
+                    cardEl.classList.add('memory-card');
+                    cardEl.setAttribute('data-theme', theme.name);
+                    cardEl.setAttribute('data-index', index);
+                    
+                    cardEl.innerHTML = `
+                        <div class="card-inner">
+                            <div class="card-back">MEMORY</div>
+                            <div class="card-front">
+                                <span class="card-icon">${theme.icon}</span>
+                                <span>${theme.name}</span>
+                            </div>
+                        </div>
+                    `;
+                    
+                    cardEl.addEventListener('click', handleMemoryCardClick);
+                    memoryGrid.appendChild(cardEl);
+                });
+                matchedPairs = 0;
+                flipCount = 0;
+                flipCountEl.textContent = '0';
+                memoryStatus.textContent = `點選卡牌進行配對！`;
+                memoryActive = true;
+            }
+
+            function handleMemoryCardClick(e) {
+                if (!memoryActive) return;
+                const card = e.currentTarget;
+
+                if (card.classList.contains('flipped') || card.classList.contains('matched') || flippedCards.length >= 2) {
+                    return;
+                }
+
+                card.classList.add('flipped');
+                flippedCards.push(card);
+
+                if (flippedCards.length === 2) {
+                    flipCount++;
+                    flipCountEl.textContent = flipCount;
+                    checkMemoryMatch();
+                }
+            }
+
+            function checkMemoryMatch() {
+                memoryActive = false; 
+                const [card1, card2] = flippedCards;
+                const theme1 = card1.getAttribute('data-theme');
+                const theme2 = card2.getAttribute('data-theme');
+
+                if (theme1 === theme2) {
+                    // Match
+                    card1.classList.add('matched');
+                    card2.classList.add('matched');
+                    matchedPairs++;
+                    flippedCards = [];
+                    
+                    if (matchedPairs === cardThemes.length) {
+                        setTimeout(() => {
+                            memoryStatus.textContent = `完美解鎖！共花了 ${flipCount} 次配對 🎉`;
+                            
+                            // Check best score
+                            if (bestScore === null || flipCount < bestScore) {
+                                bestScore = flipCount;
+                                localStorage.setItem(STORAGE_KEY, bestScore);
+                                updateBestScoreUI();
+                                memoryStatus.textContent = `新最佳紀錄！共花了 ${flipCount} 次配對 🏆`;
+                            }
+                        }, 500);
+                    }
+                    memoryActive = true;
+                } else {
+                    // No match
+                    setTimeout(() => {
+                        card1.classList.remove('flipped');
+                        card2.classList.remove('flipped');
+                        flippedCards = [];
+                        memoryActive = true;
+                    }, 800);
+                }
+            }
+
+            function clearBestScore() {
+                bestScore = null;
+                localStorage.removeItem(STORAGE_KEY);
+                updateBestScoreUI();
+                createMemoryBoard();
+            }
+
+            memoryResetBtn.addEventListener('click', createMemoryBoard);
+            clearBestBtn.addEventListener('click', clearBestScore);
+            createMemoryBoard(); // Init
+        });
+    </script>
+</body>
+</html>
